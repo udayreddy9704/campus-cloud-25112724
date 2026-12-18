@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Cloud Notes - 7COM2008</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+    header { background: #0b3d61; color: #ffffff; padding: 28px 20px; text-align: center; }
+    header p { margin: 6px 0 0; color: #cfe3f3; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    section { background: #ffffff; border-radius: 8px; padding: 18px 22px; margin-bottom: 18px;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    h2 { color: #0b3d61; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #d5dde5; padding: 8px; text-align: left; }
+    th { background: #e8f0f7; }
+    footer { text-align: center; font-size: 0.9em; color: #5a6b7b; padding: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Campus Cloud Notes</h1>
+    <p>A static website hosted on render.com for 7COM2008 Wireless, Mobile and Cloud Networking</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About this site</h2>
+      <p>This page is served as a <strong>Static Site</strong> by render.com. The HTML is kept in a
+         GitHub repository; every time a change is committed, render.com pulls the repository and
+         publishes the new version over HTTPS. It is reached from host H1 inside a Mininet
+         emulation through a NAT gateway.</p>
+      <p>Student ID: <strong>25112724</strong></p>
+    </section>
+
+    <section>
+      <h2>The three networks in this coursework</h2>
+      <table>
+        <tr><th>Task</th><th>Network</th><th>Tool</th></tr>
+        <tr><td>1</td><td>WiFi with two access points and a roaming station</td><td>Mininet-WiFi</td></tr>
+        <tr><td>2</td><td>Ring network between two campus buildings</td><td>Mininet + ONOS (SDN)</td></tr>
+        <tr><td>3</td><td>Hosts reaching a cloud-hosted website</td><td>Mininet + render.com</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Cloud service models in one line each</h2>
+      <ul>
+        <li><strong>IaaS</strong> - you rent virtual machines, storage and networks and manage the rest.</li>
+        <li><strong>PaaS</strong> - you deploy code; the provider runs the platform (this site uses PaaS).</li>
+        <li><strong>SaaS</strong> - you use a finished application; the provider runs everything.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How H1 reaches this page</h2>
+      <ol>
+        <li>H1 sends the request to its default gateway, the Mininet NAT node (10.0.0.254).</li>
+        <li>The NAT node rewrites the source address and forwards it out of the virtual machine.</li>
+        <li>DNS resolves the onrender.com name and the request travels over the internet to render.com.</li>
+        <li>render.com returns this HTML file, which is shown in the xterm with lynx or curl.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Hello from the real cloud - 7COM2008 coursework, University of Hertfordshire
+  </footer>
+</body>
+</html>
